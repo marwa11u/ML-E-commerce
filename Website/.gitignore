@@ -81,6 +81,21 @@ venv.bak/
 *.swo
 *~
 
+# Testing and Debug files
+test_*.py
+debug_*.py
+*_test.py
+*_debug.py
+*.test.py
+*.debug.py
+comprehensive_consistency_results.json
+quick_consistency_test.py
+check_all_products.py
+verify_fix.py
+
+# Batch files
+*.bat
+
 # OS
 .DS_Store
 Thumbs.db
