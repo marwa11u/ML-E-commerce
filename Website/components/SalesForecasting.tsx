@@ -1126,6 +1126,7 @@ export default function SalesForecasting({
                                   <div className="text-xs text-green-700 mt-1">
                                     <strong>Peak months:</strong>{" "}
                                     {forecast.explainableAI.seasonal_analysis.strongest_months
+                                      .slice(0, 2)
                                       .map(([month]) => month)
                                       .join(", ")}
                                   </div>

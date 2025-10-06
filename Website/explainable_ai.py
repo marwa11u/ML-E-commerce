@@ -394,29 +394,29 @@ class ExplainableAI:
         
         # Pre-calculate forecast-aware messages to avoid template complexity
         if prediction_change < -10:
-            trend_explanation_text = f"Sales are declining with a {analysis_summary['trend_momentum']} forecast change. This trend requires attention to reverse the downward momentum."
-            trend_insights_text = "Adjust strategy to address declining sales trend."
+            trend_explanation_text = f"Sales are experiencing a significant decline with a {analysis_summary['trend_momentum']} forecast change. This downward trend requires immediate strategic intervention to reverse the momentum and protect revenue."
+            trend_insights_text = "Consider promotional campaigns, pricing adjustments, or product repositioning to address the declining sales trend."
             # Use the same seasonal months as main_explanation for consistency
             strongest_month_names = [month for month, _ in seasonal['strongest_months'][:2]] if seasonal['strongest_months'] else ['peak months']
-            seasonal_impact_text = f"Sales peak in {', '.join(strongest_month_names)}, but this won't offset the declining trend. Consider targeted promotions."
-            historical_context_text = f"Current performance is {prediction_change:.1f}% below forecast expectations. Performance needs improvement."
-            performance_trend_text = "Past performance indicators suggest market challenges ahead."
+            seasonal_impact_text = f"Sales peak in {', '.join(strongest_month_names)}, but seasonal factors won't offset the declining trend. Consider targeted promotions during these months."
+            historical_context_text = f"Current performance is {prediction_change:.1f}% below forecast expectations, indicating the need for corrective action to improve results."
+            performance_trend_text = "Historical patterns suggest market challenges ahead that require proactive management and strategic adjustments."
         elif prediction_change > 10:
-            trend_explanation_text = f"Sales are growing with a {analysis_summary['trend_momentum']} forecast change. This positive trend looks sustainable for next month."
-            trend_insights_text = "Keep current strategy - it's working well."
+            trend_explanation_text = f"Sales are showing strong growth with a {analysis_summary['trend_momentum']} forecast change. This positive momentum appears sustainable and suggests successful market positioning."
+            trend_insights_text = "Maintain current successful strategies while considering scaling up operations to capitalize on the growth trend."
             # Use the same seasonal months as main_explanation for consistency
             strongest_month_names = [month for month, _ in seasonal['strongest_months'][:2]] if seasonal['strongest_months'] else ['peak months']
-            seasonal_impact_text = f"Sales peak in {', '.join(strongest_month_names)} with a strong seasonal boost. Focus marketing during these months."
-            historical_context_text = f"Current sales are {prediction_change:+.1f}% higher than forecast expectations. Strong performance continues."
-            performance_trend_text = "Past performance looks positive and trending upward."
+            seasonal_impact_text = f"Sales peak in {', '.join(strongest_month_names)} with strong seasonal support. Maximize marketing investment during these high-performance months."
+            historical_context_text = f"Current sales performance is {prediction_change:+.1f}% above forecast expectations, demonstrating excellent market execution."
+            performance_trend_text = "Historical performance indicators show positive momentum with upward trending patterns suggesting continued success."
         else:
-            trend_explanation_text = f"Sales are stable with a {analysis_summary['trend_momentum']} forecast change. The trend looks sustainable for the next month."
-            trend_insights_text = "Keep the current strategy - it's working well."
+            trend_explanation_text = f"Sales are maintaining stability with a {analysis_summary['trend_momentum']} forecast change. This steady performance indicates consistent market positioning and reliable demand."
+            trend_insights_text = "Continue current operational approach while exploring opportunities for gradual growth and market expansion."
             # Use the same seasonal months as main_explanation for consistency
             strongest_month_names = [month for month, _ in seasonal['strongest_months'][:2]] if seasonal['strongest_months'] else ['peak months']
-            seasonal_impact_text = f"Sales peak in {', '.join(strongest_month_names)} with a slight boost. Focus marketing during these months."
-            historical_context_text = f"Current sales are {prediction_change:+.1f}% compared to forecast expectations. Performance is stable."
-            performance_trend_text = "Past performance shows consistent patterns."
+            seasonal_impact_text = f"Sales peak in {', '.join(strongest_month_names)} providing predictable seasonal lift. Plan marketing activities around these consistent patterns."
+            historical_context_text = f"Current sales performance is {prediction_change:+.1f}% relative to forecast expectations, showing stable and predictable business patterns."
+            performance_trend_text = "Historical performance demonstrates consistent patterns that support reliable business planning and forecasting."
         
         # Create prompt for Groq
         prompt = f"""You are an expert business analyst explaining sales forecasts to executives. Based on comprehensive data analysis, provide a clear, engaging explanation.
@@ -448,8 +448,8 @@ TASK: Create SIMPLE, CLEAR analysis sections. Use plain business language, not t
   "seasonal_analysis": {{
     "seasonal_impact": "{seasonal_impact_text}",
     "seasonal_strength": "{seasonal['seasonal_strength']}",
-    "peak_months": ["{', '.join([month for month, _ in seasonal['strongest_months'][:3]])}"],
-    "additional_insights": "Plan inventory and staffing for peak season demand."
+    "peak_months": ["{', '.join([month for month, _ in seasonal['strongest_months'][:2]])}"],
+    "additional_insights": "Plan inventory levels and marketing campaigns around these peak months to maximize revenue opportunities."
   }},
   "trend_analysis": {{
     "trend_explanation": "{trend_explanation_text}",
@@ -458,10 +458,10 @@ TASK: Create SIMPLE, CLEAR analysis sections. Use plain business language, not t
     "trend_insights": "{trend_insights_text}"
   }},
   "volatility_analysis": {{
-    "volatility_explanation": "Sales vary month-to-month (**{volatility['predictability'].lower()}** predictability). Expect some ups and downs.",
-    "stability_trend": "Recent months show better stability. Forecasts are more reliable now.",
+    "volatility_explanation": "Sales patterns show {volatility['predictability'].lower()} predictability with month-to-month variations. This means you should expect some natural fluctuations in demand.",
+    "stability_trend": "Recent months show better stability trends, making forecasts more reliable for planning purposes.",
     "predictability": "{volatility['predictability']}",
-    "risk_insight": "Keep flexible inventory to handle sales swings."
+    "risk_insight": "Maintain flexible inventory levels and consider safety stock to handle demand swings effectively."
   }},
   "historical_analysis": {{
     "historical_context": "{historical_context_text}",
