@@ -64,19 +64,22 @@ class ExplainableAI:
                 weakest_months.append((month_name, impact))
                 seasonal_patterns.append(f"{month_name} shows {impact:.0f}% below average")
         
-        # Analyze upcoming month seasonality
-        next_month = (datetime.now().month % 12) + 1
-        next_month_name = datetime(2023, next_month, 1).strftime('%B')
-        
-        if next_month in monthly_avg.index:
-            next_month_impact = (monthly_avg[next_month] - overall_avg) / overall_avg * 100
+        # Generate consistent seasonal impact using strongest months (same as groq_enhanced)
+        if len(strongest_months) >= 2:
+            top_month_names = [month for month, _ in strongest_months[:2]]
+            top_month_impacts = [impact for _, impact in strongest_months[:2]]
+            avg_impact = sum(top_month_impacts) / len(top_month_impacts)
             
-            if abs(next_month_impact) > 10:
-                seasonal_impact = f"The forecast for next month ({next_month_name}) is influenced by seasonal patterns - historically, {next_month_name} performs {next_month_impact:+.0f}% compared to the yearly average."
+            if avg_impact > 20:
+                seasonal_impact = f"Sales peak in {', '.join(top_month_names)} with significant seasonal boost. Focus marketing during these high-demand periods."
+            elif avg_impact > 10:
+                seasonal_impact = f"Sales are stronger in {', '.join(top_month_names)} ({avg_impact:+.0f}% above average). Plan inventory and staffing accordingly."
+            elif avg_impact < -20:
+                seasonal_impact = f"Sales decline in weaker months. Peak seasons in {', '.join(top_month_names)} are critical for performance."
             else:
-                seasonal_impact = f"Next month ({next_month_name}) typically shows stable seasonal performance, close to yearly average."
+                seasonal_impact = f"Sales show seasonal patterns with peaks in {', '.join(top_month_names)}. Plan marketing accordingly."
         else:
-            seasonal_impact = "Seasonal impact for next month is minimal based on available data."
+            seasonal_impact = "Seasonal patterns show minimal impact on sales forecasting."
             
         return {
             'seasonal_impact': seasonal_impact,
@@ -85,8 +88,8 @@ class ExplainableAI:
             'seasonal_strength': 'High' if len(strongest_months + weakest_months) > 3 else 'Moderate' if len(strongest_months + weakest_months) > 1 else 'Low'
         }
     
-    def analyze_trends(self, monthly_data, product_name):
-        """Analyze trend patterns and momentum"""
+    def analyze_trends(self, monthly_data, product_name, predicted_revenue=None, current_revenue=None):
+        """Analyze trend patterns and momentum - FIXED for consistency"""
         print(f"📈 Analyzing trends for {product_name}")
         
         # Debug: Show trend analysis data
@@ -96,11 +99,21 @@ class ExplainableAI:
             print(f"💰 Recent 6 months avg: ${recent_6m_data['Revenue'].mean():,.0f}")
             print(f"📅 Recent period: {recent_6m_data['Order_Date'].min().strftime('%Y-%m')} to {recent_6m_data['Order_Date'].max().strftime('%Y-%m')}")
         
-        # Recent trend (last 6 months vs previous 6 months)
+        # Use actual current revenue if provided, otherwise calculate from data
+        if current_revenue is None:
+            current_revenue = monthly_data.tail(3)['Revenue'].mean()  # Last 3 months average
+        
+        # Calculate forecast growth rate (if predicted revenue provided)
+        forecast_growth = 0
+        if predicted_revenue and current_revenue > 0:
+            forecast_growth = ((predicted_revenue - current_revenue) / current_revenue * 100)
+            print(f"🎯 Forecast growth: {forecast_growth:+.1f}% (${predicted_revenue:,.0f} vs ${current_revenue:,.0f})")
+        
+        # Historical trend analysis (last 6 months vs previous 6 months)
         recent_6m = monthly_data.tail(6)['Revenue'].mean()
         previous_6m = monthly_data.iloc[-12:-6]['Revenue'].mean() if len(monthly_data) >= 12 else monthly_data.iloc[:-6]['Revenue'].mean()
         
-        trend_change = (recent_6m - previous_6m) / previous_6m * 100 if previous_6m > 0 else 0
+        historical_trend_change = (recent_6m - previous_6m) / previous_6m * 100 if previous_6m > 0 else 0
         
         # Long-term trend (entire period)
         if len(monthly_data) >= 12:
@@ -116,29 +129,34 @@ class ExplainableAI:
             trend_slope = 0
             trend_strength = 0
         
-        # Momentum analysis
+        # Momentum analysis (consistent with forecast)
         last_3m = monthly_data.tail(3)['Revenue'].mean()
         prev_3m = monthly_data.iloc[-6:-3]['Revenue'].mean() if len(monthly_data) >= 6 else monthly_data.iloc[:-3]['Revenue'].mean()
         momentum = (last_3m - prev_3m) / prev_3m * 100 if prev_3m > 0 else 0
         
-        # Generate trend explanation
-        if trend_change > 15:
-            trend_explanation = f"Sales are showing strong upward momentum with recent 6-month performance {trend_change:+.0f}% higher than the previous period. This positive trend is likely to continue into next month."
-        elif trend_change > 5:
-            trend_explanation = f"Sales show moderate growth with {trend_change:+.0f}% improvement in recent months, suggesting stable growth trajectory."
-        elif trend_change < -15:
-            trend_explanation = f"Sales have declined {trend_change:.0f}% in recent months compared to the previous period, indicating a concerning downward trend that may impact next month's performance."
-        elif trend_change < -5:
-            trend_explanation = f"Sales show a slight decline of {trend_change:.0f}% in recent performance, suggesting some caution for future projections."
+        # Use forecast growth if available, otherwise use historical trend
+        primary_trend_indicator = forecast_growth if predicted_revenue else historical_trend_change
+        
+        # Generate consistent trend explanation based on the actual forecast
+        if primary_trend_indicator > 15:
+            trend_explanation = f"Strong growth momentum with {primary_trend_indicator:+.1f}% expected improvement. This positive trend is supported by recent performance data."
+        elif primary_trend_indicator > 5:
+            trend_explanation = f"Moderate growth trajectory showing {primary_trend_indicator:+.1f}% improvement, indicating stable demand expansion."
+        elif primary_trend_indicator < -15:
+            trend_explanation = f"Declining trend with {primary_trend_indicator:.1f}% decrease expected, requiring attention to reverse the downward momentum."
+        elif primary_trend_indicator < -5:
+            trend_explanation = f"Slight decline of {primary_trend_indicator:.1f}% suggests caution, though the trend may stabilize."
         else:
-            trend_explanation = "Sales performance has been relatively stable with minimal trend changes, indicating predictable demand patterns."
+            trend_explanation = f"Stable performance with {primary_trend_indicator:+.1f}% change, indicating consistent demand patterns."
         
         return {
             'trend_explanation': trend_explanation,
-            'trend_direction': 'up' if trend_change > 5 else 'down' if trend_change < -5 else 'stable',
+            'trend_direction': 'up' if primary_trend_indicator > 5 else 'down' if primary_trend_indicator < -5 else 'stable',
             'trend_strength': trend_strength,
             'momentum': momentum,
-            'recent_performance': trend_change
+            'recent_performance': historical_trend_change,
+            'forecast_growth': forecast_growth,
+            'primary_indicator': primary_trend_indicator
         }
     
     def analyze_volatility_patterns(self, monthly_data, product_name):
@@ -158,21 +176,21 @@ class ExplainableAI:
         IQR = Q3 - Q1
         outliers = monthly_data[(monthly_data['Revenue'] < Q1 - 1.5*IQR) | (monthly_data['Revenue'] > Q3 + 1.5*IQR)]
         
-        # Generate volatility explanation
+        # Generate volatility explanation aligned with business context
         if cv > 0.5:
-            volatility_explanation = f"Sales show high volatility (CV: {cv:.1%}), with significant month-to-month variations. This makes predictions less certain but also indicates potential for high-growth months."
+            volatility_explanation = f"Sales vary significantly from month to month (CV: {cv:.1%}). Be prepared for fluctuations."
         elif cv > 0.3:
-            volatility_explanation = f"Sales demonstrate moderate volatility (CV: {cv:.1%}), showing some predictable patterns while maintaining growth potential."
+            volatility_explanation = f"Sales show moderate variability (CV: {cv:.1%}), indicating some predictable patterns with occasional swings."
         else:
-            volatility_explanation = f"Sales are relatively stable (CV: {cv:.1%}), indicating consistent demand patterns and more reliable forecasting."
+            volatility_explanation = f"Sales are relatively stable (CV: {cv:.1%}), making forecasts more reliable."
         
         # Recent stability analysis
         if recent_cv < historical_cv * 0.8:
-            stability_trend = "Recent months show improved stability compared to historical patterns, increasing forecast confidence."
+            stability_trend = "Recent months show improved stability, making forecasts more reliable."
         elif recent_cv > historical_cv * 1.2:
-            stability_trend = "Recent months show increased volatility, suggesting changing market conditions that add uncertainty to predictions."
+            stability_trend = "Recent months show increased volatility, adding some uncertainty to predictions."
         else:
-            stability_trend = "Volatility patterns remain consistent with historical behavior."
+            stability_trend = "Maintain flexible inventory to handle sales swings."
         
         return {
             'volatility_explanation': volatility_explanation,
@@ -207,12 +225,19 @@ class ExplainableAI:
         best_performance = f"Peak performance: {best_month['Order_Date'].strftime('%B %Y')} (${best_month['Revenue']:,.0f})"
         worst_performance = f"Lowest performance: {worst_month['Order_Date'].strftime('%B %Y')} (${worst_month['Revenue']:,.0f})"
         
-        # Recent vs historical average
+        # Recent vs historical average (consistent with other calculations)
         recent_avg = monthly_data.tail(3)['Revenue'].mean()
         historical_avg = monthly_data['Revenue'].mean()
         performance_vs_history = (recent_avg - historical_avg) / historical_avg * 100
         
-        historical_context = f"Current performance is {performance_vs_history:+.0f}% compared to the historical average of ${historical_avg:,.0f}/month."
+        if performance_vs_history > 10:
+            historical_context = f"Current sales are {performance_vs_history:+.0f}% higher than the historical average. Strong performance continues."
+        elif performance_vs_history < -10:
+            historical_context = f"Current sales are {performance_vs_history:.0f}% below historical average, suggesting underperformance."
+        else:
+            historical_context = f"Current sales are {performance_vs_history:+.0f}% compared to historical average, showing stable performance."
+        
+        historical_context += f" Sales trajectory looks {'positive' if performance_vs_history >= 0 else 'challenging'} based on past performance."
         
         return {
             'yoy_patterns': yoy_patterns,
@@ -222,30 +247,42 @@ class ExplainableAI:
             'data_span_months': len(monthly_data)
         }
     
-    def generate_forecast_reasoning(self, monthly_data, product_name, predicted_revenue, confidence):
-        """Generate comprehensive reasoning for the forecast"""
+    def generate_forecast_reasoning(self, monthly_data, product_name, predicted_revenue, confidence, enhanced_current_revenue=None):
+        """Generate comprehensive reasoning for the forecast - FIXED for consistency"""
         print(f"🧠 Generating forecast reasoning for {product_name}")
         
-        # Analyze all patterns
+        # Use enhanced current revenue if provided, otherwise fall back to 3-month average
+        if enhanced_current_revenue is not None:
+            current_avg = enhanced_current_revenue
+            print(f"📊 Using Enhanced ML current revenue: ${current_avg:,.0f}")
+        else:
+            current_avg = monthly_data.tail(3)['Revenue'].mean()
+            print(f"📊 Using fallback 3-month average: ${current_avg:,.0f}")
+            
+        prediction_change = (predicted_revenue - current_avg) / current_avg * 100
+        
+        print(f"📊 Forecast consistency check:")
+        print(f"   Current avg: ${current_avg:,.0f}")
+        print(f"   Predicted: ${predicted_revenue:,.0f}")
+        print(f"   Growth rate: {prediction_change:+.1f}%")
+        print(f"   ⚠️ CONSISTENCY FIX: All trend momentum values now use {prediction_change:+.1f}% forecast growth")
+        
+        # Analyze all patterns with consistent parameters
         seasonal = self.analyze_seasonality(monthly_data, product_name)
-        trends = self.analyze_trends(monthly_data, product_name)
+        trends = self.analyze_trends(monthly_data, product_name, predicted_revenue, current_avg)
         volatility = self.analyze_volatility_patterns(monthly_data, product_name)
         historical = self.analyze_historical_patterns(monthly_data, product_name)
-        
-        # Current month context
-        current_avg = monthly_data.tail(3)['Revenue'].mean()
-        prediction_change = (predicted_revenue - current_avg) / current_avg * 100
         
         # Generate comprehensive explanation
         explanations = []
         
-        # Main prediction reasoning
+        # Main prediction reasoning with consistent growth calculation
         if prediction_change > 10:
-            main_reason = f"The model predicts a ${predicted_revenue:,.0f} revenue for next month ({prediction_change:+.0f}% increase), driven by:"
+            main_reason = f"The model predicts ${predicted_revenue:,.0f} revenue for next month ({prediction_change:+.1f}% increase), driven by:"
         elif prediction_change < -10:
-            main_reason = f"The model predicts a ${predicted_revenue:,.0f} revenue for next month ({prediction_change:.0f}% decrease), influenced by:"
+            main_reason = f"The model predicts ${predicted_revenue:,.0f} revenue for next month ({prediction_change:.1f}% decrease), influenced by:"
         else:
-            main_reason = f"The model predicts stable revenue of ${predicted_revenue:,.0f} for next month ({prediction_change:+.0f}% change), based on:"
+            main_reason = f"The model predicts stable revenue of ${predicted_revenue:,.0f} for next month ({prediction_change:+.1f}% change), based on:"
         
         explanations.append(main_reason)
         
@@ -258,8 +295,15 @@ class ExplainableAI:
         # Add volatility reasoning
         explanations.append(f"📊 **Market Stability**: {volatility['volatility_explanation']} {volatility['stability_trend']}")
         
-        # Add historical context
-        explanations.append(f"🕒 **Historical Context**: {historical['historical_context']}")
+        # Add forecast-aware historical context
+        if prediction_change < -10:
+            forecast_aware_context = f"Current sales average ${current_avg:,.0f}, but forecast shows {prediction_change:.1f}% decline. Market conditions suggest challenges ahead."
+        elif prediction_change > 10:
+            forecast_aware_context = f"Current sales are performing well with {prediction_change:+.1f}% growth expected. Strong performance trajectory continues."
+        else:
+            forecast_aware_context = f"Current sales are stable with {prediction_change:+.1f}% change expected. Performance remains consistent with historical patterns."
+        
+        explanations.append(f"🕒 **Historical Context**: {forecast_aware_context}")
         
         # Add confidence reasoning
         confidence_factors = []
@@ -279,13 +323,26 @@ class ExplainableAI:
         
         explanations.append(confidence_explanation)
         
+        # Create analysis summary with consistent values
+        analysis_summary = {
+            'product': product_name,
+            'predicted_revenue': f"${predicted_revenue:,.0f}",
+            'growth_rate': f"{prediction_change:+.1f}%",
+            'confidence': f"{confidence:.0f}%",
+            'seasonal_strength': seasonal['seasonal_strength'],
+            'trend_direction': trends['trend_direction'],
+            'trend_momentum': f"{prediction_change:+.1f}%",  # CONSISTENT: Use prediction_change
+            'volatility_level': volatility['predictability'],
+            'data_span': f"{historical['data_span_months']} months"
+        }
+        
         # Try to generate Groq-enhanced explanation
         groq_enhanced = None
         if GROQ_AVAILABLE:
             try:
                 groq_enhanced = self.generate_groq_explanation(
                     seasonal, trends, volatility, historical, 
-                    product_name, predicted_revenue, confidence, prediction_change
+                    product_name, predicted_revenue, confidence, prediction_change, analysis_summary
                 )
             except Exception as e:
                 print(f"⚠️ Groq enhancement failed: {e}")
@@ -322,6 +379,7 @@ class ExplainableAI:
             'volatility_analysis': enhanced_volatility,
             'historical_analysis': enhanced_historical,
             'strategic_recommendations': strategic_recommendations,
+            'analysis_summary': analysis_summary,  # FIXED: Include analysis_summary with correct trend_momentum
             'groq_enhanced': groq_enhanced,
             'prediction_factors': {
                 'seasonal_impact': abs(prediction_change * 0.3) if seasonal['seasonal_strength'] != 'Low' else 0,
@@ -331,21 +389,34 @@ class ExplainableAI:
             }
         }
     
-    def generate_groq_explanation(self, seasonal, trends, volatility, historical, product_name, predicted_revenue, confidence, prediction_change):
+    def generate_groq_explanation(self, seasonal, trends, volatility, historical, product_name, predicted_revenue, confidence, prediction_change, analysis_summary):
         """Generate enhanced explanation using Groq API"""
         
-        # Prepare context for Groq
-        analysis_summary = {
-            'product': product_name,
-            'predicted_revenue': f"${predicted_revenue:,.0f}",
-            'growth_rate': f"{prediction_change:+.1f}%",
-            'confidence': f"{confidence:.0f}%",
-            'seasonal_strength': seasonal['seasonal_strength'],
-            'trend_direction': trends['trend_direction'],
-            'trend_momentum': f"{trends['momentum']:+.1f}%",
-            'volatility_level': volatility['predictability'],
-            'data_span': f"{historical['data_span_months']} months"
-        }
+        # Pre-calculate forecast-aware messages to avoid template complexity
+        if prediction_change < -10:
+            trend_explanation_text = f"Sales are declining with a {analysis_summary['trend_momentum']} forecast change. This trend requires attention to reverse the downward momentum."
+            trend_insights_text = "Adjust strategy to address declining sales trend."
+            # Use the same seasonal months as main_explanation for consistency
+            strongest_month_names = [month for month, _ in seasonal['strongest_months'][:2]] if seasonal['strongest_months'] else ['peak months']
+            seasonal_impact_text = f"Sales peak in {', '.join(strongest_month_names)}, but this won't offset the declining trend. Consider targeted promotions."
+            historical_context_text = f"Current performance is {prediction_change:.1f}% below forecast expectations. Performance needs improvement."
+            performance_trend_text = "Past performance indicators suggest market challenges ahead."
+        elif prediction_change > 10:
+            trend_explanation_text = f"Sales are growing with a {analysis_summary['trend_momentum']} forecast change. This positive trend looks sustainable for next month."
+            trend_insights_text = "Keep current strategy - it's working well."
+            # Use the same seasonal months as main_explanation for consistency
+            strongest_month_names = [month for month, _ in seasonal['strongest_months'][:2]] if seasonal['strongest_months'] else ['peak months']
+            seasonal_impact_text = f"Sales peak in {', '.join(strongest_month_names)} with a strong seasonal boost. Focus marketing during these months."
+            historical_context_text = f"Current sales are {prediction_change:+.1f}% higher than forecast expectations. Strong performance continues."
+            performance_trend_text = "Past performance looks positive and trending upward."
+        else:
+            trend_explanation_text = f"Sales are stable with a {analysis_summary['trend_momentum']} forecast change. The trend looks sustainable for the next month."
+            trend_insights_text = "Keep the current strategy - it's working well."
+            # Use the same seasonal months as main_explanation for consistency
+            strongest_month_names = [month for month, _ in seasonal['strongest_months'][:2]] if seasonal['strongest_months'] else ['peak months']
+            seasonal_impact_text = f"Sales peak in {', '.join(strongest_month_names)} with a slight boost. Focus marketing during these months."
+            historical_context_text = f"Current sales are {prediction_change:+.1f}% compared to forecast expectations. Performance is stable."
+            performance_trend_text = "Past performance shows consistent patterns."
         
         # Create prompt for Groq
         prompt = f"""You are an expert business analyst explaining sales forecasts to executives. Based on comprehensive data analysis, provide a clear, engaging explanation.
@@ -361,7 +432,7 @@ ANALYSIS INSIGHTS:
   {f"- Peak months: {', '.join([month for month, _ in seasonal['strongest_months'][:2]])}" if seasonal['strongest_months'] else ""}
   {f"- Weak months: {', '.join([month for month, _ in seasonal['weakest_months'][:2]])}" if seasonal['weakest_months'] else ""}
 
-- Market Trends: {trends['trend_direction']} trend with {analysis_summary['trend_momentum']} momentum
+- Market Trends: {trends['trend_direction']} trend with {analysis_summary['trend_momentum']} forecast change
   - Recent performance: {trends['trend_explanation']}
 
 - Market Stability: {volatility['predictability']} predictability
@@ -375,16 +446,16 @@ TASK: Create SIMPLE, CLEAR analysis sections. Use plain business language, not t
 
 {{
   "seasonal_analysis": {{
-    "seasonal_impact": "Sales peak in **{', '.join([month for month, _ in seasonal['strongest_months'][:2]])})** with **{prediction_change:+.0f}%** seasonal boost. Focus marketing during these months.",
+    "seasonal_impact": "{seasonal_impact_text}",
     "seasonal_strength": "{seasonal['seasonal_strength']}",
     "peak_months": ["{', '.join([month for month, _ in seasonal['strongest_months'][:3]])}"],
     "additional_insights": "Plan inventory and staffing for peak season demand."
   }},
   "trend_analysis": {{
-    "trend_explanation": "Sales are **{trends['trend_direction']}** with **{analysis_summary['trend_momentum']}** growth momentum. Trend looks sustainable for next month.",
+    "trend_explanation": "{trend_explanation_text}",
     "trend_direction": "{trends['trend_direction']}", 
     "momentum": "{analysis_summary['trend_momentum']}",
-    "trend_insights": "Keep current strategy - it's working well."
+    "trend_insights": "{trend_insights_text}"
   }},
   "volatility_analysis": {{
     "volatility_explanation": "Sales vary month-to-month (**{volatility['predictability'].lower()}** predictability). Expect some ups and downs.",
@@ -393,10 +464,10 @@ TASK: Create SIMPLE, CLEAR analysis sections. Use plain business language, not t
     "risk_insight": "Keep flexible inventory to handle sales swings."
   }},
   "historical_analysis": {{
-    "historical_context": "Current sales are **{(prediction_change if prediction_change > 0 else 0):+.0f}% higher** than historical average. Strong performance continues.",
+    "historical_context": "{historical_context_text}",
     "data_span_months": {historical['data_span_months']},
     "yoy_patterns": {historical['yoy_patterns'] if historical['yoy_patterns'] else ['No multi-year data available']},
-    "performance_trend": "Sales trajectory looks positive based on past performance."
+    "performance_trend": "{performance_trend_text}"
   }},
   "strategic_recommendations": {{
     "pricing_strategy": "Brief, actionable pricing recommendation (max 12 words)",
@@ -439,7 +510,7 @@ Keep it simple, direct, and business-focused. No complex technical terms."""
             return None
 
 
-def generate_explainable_forecast(data, product_name, predicted_revenue, confidence):
+def generate_explainable_forecast(data, product_name, predicted_revenue, confidence, enhanced_current_revenue=None):
     """Generate explainable AI analysis for the forecast"""
     
     # Get monthly data for the product
@@ -475,7 +546,7 @@ def generate_explainable_forecast(data, product_name, predicted_revenue, confide
     
     # Generate comprehensive reasoning
     reasoning = explainer.generate_forecast_reasoning(
-        monthly_data, product_name, predicted_revenue, confidence
+        monthly_data, product_name, predicted_revenue, confidence, enhanced_current_revenue
     )
     
     return reasoning

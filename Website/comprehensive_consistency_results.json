@@ -1,0 +1,512 @@
+[
+  {
+    "product": "Accessories",
+    "status": "INCONSISTENT",
+    "consistency_score": 60.0,
+    "forecast_data": {
+      "predicted_revenue": 5152.546769130191,
+      "current_revenue": 6578.583333333333,
+      "growth_rate": -21.676955234077376,
+      "direction": "decreasing"
+    },
+    "preprocessing_info": {
+      "monthly_records": 48,
+      "seasonal_peaks": [
+        3,
+        2
+      ],
+      "current_revenue": 2297.3030000000003,
+      "total_records": 327,
+      "date_range": {
+        "start": "2015-01-02 00:00:00",
+        "end": "2018-12-11 00:00:00"
+      }
+    },
+    "consistency_issues": [
+      "Seasonal data format error: int() argument must be a string, a bytes-like object or a real number, not 'list'",
+      "Baseline revenue mismatch: API=$6578.58, Local=$2297.30"
+    ],
+    "tests_passed": 3,
+    "total_tests": 5
+  },
+  {
+    "product": "Appliances",
+    "status": "INCONSISTENT",
+    "consistency_score": 60.0,
+    "forecast_data": {
+      "predicted_revenue": 6393.618807338555,
+      "current_revenue": 4655.897333333333,
+      "growth_rate": 37.32301959418681,
+      "direction": "increasing"
+    },
+    "preprocessing_info": {
+      "monthly_records": 46,
+      "seasonal_peaks": [
+        1,
+        11
+      ],
+      "current_revenue": 1407.1456666666666,
+      "total_records": 185,
+      "date_range": {
+        "start": "2015-01-06 00:00:00",
+        "end": "2018-12-11 00:00:00"
+      }
+    },
+    "consistency_issues": [
+      "Seasonal data format error: int() argument must be a string, a bytes-like object or a real number, not 'list'",
+      "Baseline revenue mismatch: API=$4655.90, Local=$1407.15"
+    ],
+    "tests_passed": 3,
+    "total_tests": 5
+  },
+  {
+    "product": "Art",
+    "status": "INCONSISTENT",
+    "consistency_score": 60.0,
+    "forecast_data": {
+      "predicted_revenue": 909.6445064991699,
+      "current_revenue": 905.5723333333332,
+      "growth_rate": 0.4496795027789111,
+      "direction": "stable"
+    },
+    "preprocessing_info": {
+      "monthly_records": 48,
+      "seasonal_peaks": [
+        5,
+        11
+      ],
+      "current_revenue": 287.7626666666667,
+      "total_records": 317,
+      "date_range": {
+        "start": "2015-01-06 00:00:00",
+        "end": "2018-12-11 00:00:00"
+      }
+    },
+    "consistency_issues": [
+      "Seasonal data format error: int() argument must be a string, a bytes-like object or a real number, not 'list'",
+      "Baseline revenue mismatch: API=$905.57, Local=$287.76"
+    ],
+    "tests_passed": 3,
+    "total_tests": 5
+  },
+  {
+    "product": "Binders",
+    "status": "INCONSISTENT",
+    "consistency_score": 60.0,
+    "forecast_data": {
+      "predicted_revenue": 4998.294931513901,
+      "current_revenue": 8123.6033333333335,
+      "growth_rate": -38.471947405352125,
+      "direction": "decreasing"
+    },
+    "preprocessing_info": {
+      "monthly_records": 48,
+      "seasonal_peaks": [
+        11,
+        2
+      ],
+      "current_revenue": 2503.174,
+      "total_records": 601,
+      "date_range": {
+        "start": "2015-01-04 00:00:00",
+        "end": "2018-12-11 00:00:00"
+      }
+    },
+    "consistency_issues": [
+      "Seasonal data format error: int() argument must be a string, a bytes-like object or a real number, not 'list'",
+      "Baseline revenue mismatch: API=$8123.60, Local=$2503.17"
+    ],
+    "tests_passed": 3,
+    "total_tests": 5
+  },
+  {
+    "product": "Bookcases",
+    "status": "INCONSISTENT",
+    "consistency_score": 60.0,
+    "forecast_data": {
+      "predicted_revenue": 3698.1412811220926,
+      "current_revenue": 2608.7889999999998,
+      "growth_rate": 41.757009904675805,
+      "direction": "increasing"
+    },
+    "preprocessing_info": {
+      "monthly_records": 38,
+      "seasonal_peaks": [
+        8,
+        12
+      ],
+      "current_revenue": 1234.891166666667,
+      "total_records": 81,
+      "date_range": {
+        "start": "2015-02-12 00:00:00",
+        "end": "2018-12-10 00:00:00"
+      }
+    },
+    "consistency_issues": [
+      "Seasonal data format error: int() argument must be a string, a bytes-like object or a real number, not 'list'",
+      "Baseline revenue mismatch: API=$2608.79, Local=$1234.89"
+    ],
+    "tests_passed": 3,
+    "total_tests": 5
+  },
+  {
+    "product": "Chairs",
+    "status": "INCONSISTENT",
+    "consistency_score": 60.0,
+    "forecast_data": {
+      "predicted_revenue": 15107.871629292385,
+      "current_revenue": 10676.7235,
+      "growth_rate": 41.50288362616476,
+      "direction": "increasing"
+    },
+    "preprocessing_info": {
+      "monthly_records": 48,
+      "seasonal_peaks": [
+        1,
+        12
+      ],
+      "current_revenue": 2466.7383333333332,
+      "total_records": 234,
+      "date_range": {
+        "start": "2015-01-03 00:00:00",
+        "end": "2018-12-11 00:00:00"
+      }
+    },
+    "consistency_issues": [
+      "Seasonal data format error: int() argument must be a string, a bytes-like object or a real number, not 'list'",
+      "Baseline revenue mismatch: API=$10676.72, Local=$2466.74"
+    ],
+    "tests_passed": 3,
+    "total_tests": 5
+  },
+  {
+    "product": "Copiers",
+    "status": "INCONSISTENT",
+    "consistency_score": 60.0,
+    "forecast_data": {
+      "predicted_revenue": 6894.930946864932,
+      "current_revenue": 5869.9439999999995,
+      "growth_rate": 17.461613720078628,
+      "direction": "increasing"
+    },
+    "preprocessing_info": {
+      "monthly_records": 22,
+      "seasonal_peaks": [
+        2,
+        7
+      ],
+      "current_revenue": 2269.951,
+      "total_records": 32,
+      "date_range": {
+        "start": "2015-01-12 00:00:00",
+        "end": "2018-12-08 00:00:00"
+      }
+    },
+    "consistency_issues": [
+      "Seasonal data format error: int() argument must be a string, a bytes-like object or a real number, not 'list'",
+      "Baseline revenue mismatch: API=$5869.94, Local=$2269.95"
+    ],
+    "tests_passed": 3,
+    "total_tests": 5
+  },
+  {
+    "product": "Envelopes",
+    "status": "INCONSISTENT",
+    "consistency_score": 60.0,
+    "forecast_data": {
+      "predicted_revenue": 424.07611849914724,
+      "current_revenue": 325.34066666666666,
+      "growth_rate": 30.348327752595917,
+      "direction": "increasing"
+    },
+    "preprocessing_info": {
+      "monthly_records": 40,
+      "seasonal_peaks": [
+        5,
+        12
+      ],
+      "current_revenue": 48.81133333333333,
+      "total_records": 94,
+      "date_range": {
+        "start": "2015-02-03 00:00:00",
+        "end": "2018-12-11 00:00:00"
+      }
+    },
+    "consistency_issues": [
+      "Seasonal data format error: int() argument must be a string, a bytes-like object or a real number, not 'list'",
+      "Baseline revenue mismatch: API=$325.34, Local=$48.81"
+    ],
+    "tests_passed": 3,
+    "total_tests": 5
+  },
+  {
+    "product": "Fasteners",
+    "status": "INCONSISTENT",
+    "consistency_score": 60.0,
+    "forecast_data": {
+      "predicted_revenue": 146.11580150302132,
+      "current_revenue": 103.47000000000001,
+      "growth_rate": 41.21561950615763,
+      "direction": "increasing"
+    },
+    "preprocessing_info": {
+      "monthly_records": 39,
+      "seasonal_peaks": [
+        8,
+        7
+      ],
+      "current_revenue": 39.94266666666667,
+      "total_records": 87,
+      "date_range": {
+        "start": "2015-01-03 00:00:00",
+        "end": "2018-12-11 00:00:00"
+      }
+    },
+    "consistency_issues": [
+      "Seasonal data format error: int() argument must be a string, a bytes-like object or a real number, not 'list'",
+      "Baseline revenue mismatch: API=$103.47, Local=$39.94"
+    ],
+    "tests_passed": 3,
+    "total_tests": 5
+  },
+  {
+    "product": "Furnishings",
+    "status": "INCONSISTENT",
+    "consistency_score": 60.0,
+    "forecast_data": {
+      "predicted_revenue": 4191.605160610822,
+      "current_revenue": 3292.4940000000006,
+      "growth_rate": 27.307905818835852,
+      "direction": "increasing"
+    },
+    "preprocessing_info": {
+      "monthly_records": 48,
+      "seasonal_peaks": [
+        8,
+        3
+      ],
+      "current_revenue": 840.0093333333333,
+      "total_records": 374,
+      "date_range": {
+        "start": "2015-01-03 00:00:00",
+        "end": "2018-12-11 00:00:00"
+      }
+    },
+    "consistency_issues": [
+      "Seasonal data format error: int() argument must be a string, a bytes-like object or a real number, not 'list'",
+      "Baseline revenue mismatch: API=$3292.49, Local=$840.01"
+    ],
+    "tests_passed": 3,
+    "total_tests": 5
+  },
+  {
+    "product": "Labels",
+    "status": "INCONSISTENT",
+    "consistency_score": 60.0,
+    "forecast_data": {
+      "predicted_revenue": 292.3128886060464,
+      "current_revenue": 467.8519999999999,
+      "growth_rate": -37.52022250497028,
+      "direction": "decreasing"
+    },
+    "preprocessing_info": {
+      "monthly_records": 47,
+      "seasonal_peaks": [
+        8,
+        4
+      ],
+      "current_revenue": 216.68200000000002,
+      "total_records": 151,
+      "date_range": {
+        "start": "2015-01-04 00:00:00",
+        "end": "2018-12-11 00:00:00"
+      }
+    },
+    "consistency_issues": [
+      "Seasonal data format error: int() argument must be a string, a bytes-like object or a real number, not 'list'",
+      "Baseline revenue mismatch: API=$467.85, Local=$216.68"
+    ],
+    "tests_passed": 3,
+    "total_tests": 5
+  },
+  {
+    "product": "Machines",
+    "status": "INCONSISTENT",
+    "consistency_score": 60.0,
+    "forecast_data": {
+      "predicted_revenue": 1093.017809689462,
+      "current_revenue": 4482.2001666666665,
+      "growth_rate": -75.61425708253631,
+      "direction": "decreasing"
+    },
+    "preprocessing_info": {
+      "monthly_records": 29,
+      "seasonal_peaks": [
+        8,
+        1
+      ],
+      "current_revenue": 3410.2846666666665,
+      "total_records": 47,
+      "date_range": {
+        "start": "2015-02-09 00:00:00",
+        "end": "2018-11-06 00:00:00"
+      }
+    },
+    "consistency_issues": [
+      "Seasonal data format error: int() argument must be a string, a bytes-like object or a real number, not 'list'",
+      "Baseline revenue mismatch: API=$4482.20, Local=$3410.28"
+    ],
+    "tests_passed": 3,
+    "total_tests": 5
+  },
+  {
+    "product": "Paper",
+    "status": "INCONSISTENT",
+    "consistency_score": 60.0,
+    "forecast_data": {
+      "predicted_revenue": 3846.708646732823,
+      "current_revenue": 2897.694,
+      "growth_rate": 32.75068543237565,
+      "direction": "increasing"
+    },
+    "preprocessing_info": {
+      "monthly_records": 48,
+      "seasonal_peaks": [
+        3,
+        9
+      ],
+      "current_revenue": 912.6756666666665,
+      "total_records": 547,
+      "date_range": {
+        "start": "2015-01-03 00:00:00",
+        "end": "2018-12-11 00:00:00"
+      }
+    },
+    "consistency_issues": [
+      "Seasonal data format error: int() argument must be a string, a bytes-like object or a real number, not 'list'",
+      "Baseline revenue mismatch: API=$2897.69, Local=$912.68"
+    ],
+    "tests_passed": 3,
+    "total_tests": 5
+  },
+  {
+    "product": "Phones",
+    "status": "INCONSISTENT",
+    "consistency_score": 60.0,
+    "forecast_data": {
+      "predicted_revenue": 9294.690279952109,
+      "current_revenue": 11587.176333333335,
+      "growth_rate": -19.784682544152986,
+      "direction": "decreasing"
+    },
+    "preprocessing_info": {
+      "monthly_records": 48,
+      "seasonal_peaks": [
+        10,
+        2
+      ],
+      "current_revenue": 2577.8473333333336,
+      "total_records": 354,
+      "date_range": {
+        "start": "2015-01-03 00:00:00",
+        "end": "2018-12-11 00:00:00"
+      }
+    },
+    "consistency_issues": [
+      "Seasonal data format error: int() argument must be a string, a bytes-like object or a real number, not 'list'",
+      "Baseline revenue mismatch: API=$11587.18, Local=$2577.85"
+    ],
+    "tests_passed": 3,
+    "total_tests": 5
+  },
+  {
+    "product": "Storage",
+    "status": "INCONSISTENT",
+    "consistency_score": 60.0,
+    "forecast_data": {
+      "predicted_revenue": 10140.320734027087,
+      "current_revenue": 7011.678666666667,
+      "growth_rate": 44.620442779756885,
+      "direction": "increasing"
+    },
+    "preprocessing_info": {
+      "monthly_records": 48,
+      "seasonal_peaks": [
+        10,
+        8
+      ],
+      "current_revenue": 2540.907,
+      "total_records": 336,
+      "date_range": {
+        "start": "2015-01-03 00:00:00",
+        "end": "2018-12-11 00:00:00"
+      }
+    },
+    "consistency_issues": [
+      "Seasonal data format error: int() argument must be a string, a bytes-like object or a real number, not 'list'",
+      "Baseline revenue mismatch: API=$7011.68, Local=$2540.91"
+    ],
+    "tests_passed": 3,
+    "total_tests": 5
+  },
+  {
+    "product": "Supplies",
+    "status": "INCONSISTENT",
+    "consistency_score": 60.0,
+    "forecast_data": {
+      "predicted_revenue": 2197.945304280641,
+      "current_revenue": 1419.7569999999996,
+      "growth_rate": 54.811372951895386,
+      "direction": "increasing"
+    },
+    "preprocessing_info": {
+      "monthly_records": 34,
+      "seasonal_peaks": [
+        5,
+        3
+      ],
+      "current_revenue": 86.97866666666668,
+      "total_records": 60,
+      "date_range": {
+        "start": "2015-02-10 00:00:00",
+        "end": "2018-12-11 00:00:00"
+      }
+    },
+    "consistency_issues": [
+      "Seasonal data format error: int() argument must be a string, a bytes-like object or a real number, not 'list'",
+      "Baseline revenue mismatch: API=$1419.76, Local=$86.98"
+    ],
+    "tests_passed": 3,
+    "total_tests": 5
+  },
+  {
+    "product": "Tables",
+    "status": "INCONSISTENT",
+    "consistency_score": 60.0,
+    "forecast_data": {
+      "predicted_revenue": 8884.749582420973,
+      "current_revenue": 7698.643500000001,
+      "growth_rate": 15.40668927481798,
+      "direction": "increasing"
+    },
+    "preprocessing_info": {
+      "monthly_records": 40,
+      "seasonal_peaks": [
+        3,
+        2
+      ],
+      "current_revenue": 1906.1697500000002,
+      "total_records": 132,
+      "date_range": {
+        "start": "2015-01-03 00:00:00",
+        "end": "2018-12-10 00:00:00"
+      }
+    },
+    "consistency_issues": [
+      "Seasonal data format error: int() argument must be a string, a bytes-like object or a real number, not 'list'",
+      "Baseline revenue mismatch: API=$7698.64, Local=$1906.17"
+    ],
+    "tests_passed": 3,
+    "total_tests": 5
+  }
+]

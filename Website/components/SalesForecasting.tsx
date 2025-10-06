@@ -364,11 +364,11 @@ export default function SalesForecasting({
           const avgPrice = product
             ? product.avgMonthlyRevenue / product.avgMonthlyUnits
             : 0;
-          const revenueGrowth = product
-            ? ((data.salesForecast.revenue - product.avgMonthlyRevenue) /
-                product.avgMonthlyRevenue) *
-              100
-            : 0;
+          
+          // Use API's growth rate instead of calculating our own
+          const revenueGrowth = result.insights?.revenueGrowth || 
+                               result.forecast?.revenueGrowth || 
+                               (product ? ((data.salesForecast.revenue - product.avgMonthlyRevenue) / product.avgMonthlyRevenue) * 100 : 0);
 
           const getConfidenceFromRisk = (riskLevel: string) => {
             switch (riskLevel?.toLowerCase()) {

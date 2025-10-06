@@ -489,7 +489,7 @@ def enhanced_sales_forecast():
             try:
                 print(f"🧠 Generating explainable AI analysis for {product_name}")
                 explainable_analysis = generate_explainable_forecast(
-                    uploaded_data, product_name, predicted_revenue, confidence
+                    uploaded_data, product_name, predicted_revenue, confidence, current_revenue
                 )
                 print("✅ Explainable AI analysis generated successfully")
             except Exception as e:
