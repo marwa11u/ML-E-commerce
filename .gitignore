@@ -7,7 +7,6 @@
 # LARGE DATA FILES
 # ====================
 # Dataset files (too large for git)
-*.csv
 *.xlsx
 *.xls
 *.json
